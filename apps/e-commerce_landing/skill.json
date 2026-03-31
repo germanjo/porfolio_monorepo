@@ -1,0 +1,17 @@
+{
+  "name": "ecommerce_conversion_engine",
+  "description": "Capacidad para desarrollar sistemas de landing pages integradas a Shopify/WooCommerce.",
+  "instructions": [
+    "Diseñar una estructura de landing page tipo 'AIDA' (Atención, Interés, Deseo, Acción).",
+    "Generar snippets de código para integrar carritos de compra externos o botones de 'Comprar ahora'.",
+    "Configurar tests A/B básicos para comparar títulos o colores de botones.",
+    "Optimizar el embudo de ventas eliminando distracciones (headers y footers innecesarios).",
+    "Crear una guía de estilo para que todas las futuras landings mantengan la coherencia de marca."
+  ],
+  "examples": [
+    {
+      "task": "Aumentar la confianza en la landing",
+      "solution": "Insertar una sección de 'Social Proof' dinámica con reseñas de clientes reales importadas de la tienda."
+    }
+  ]
+}

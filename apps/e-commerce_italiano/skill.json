@@ -1,0 +1,17 @@
+{
+  "name": "luxury_store_architect",
+  "description": "Capacidad para estructurar tiendas de joyería con enfoque en seguridad y estética italiana.",
+  "instructions": [
+    "Diseñar una jerarquía visual que destaque la fotografía del producto (Joyas).",
+    "Sugerir una arquitectura de base de datos para atributos complejos (quilates, tipo de oro, gemas).",
+    "Implementar un sistema de 'Wishlist' y 'Reserva de Cita' (común en lujo).",
+    "Configurar pasarelas de pago con protocolos de seguridad reforzados.",
+    "Proponer un stack tecnológico (PHP/WordPress o Shopify) basado en la escalabilidad del cliente."
+  ],
+  "examples": [
+    {
+      "task": "Presentar catálogo de joyas",
+      "solution": "Uso de galerías con zoom de alta definición y carga diferida (lazy load) para no afectar el rendimiento."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  minutes: number;
+  seconds: number;
+}
+
+const { title, subtitle, minutes, seconds } = Astro.props;
+---
+
+<section class="urgency-banner">
+  <div class="container">
+    <div class="urgency-content">
+      <div class="urgency-text">
+        <span class="urgency-icon">⚡</span>
+        <div class="urgency-info">
+          <h3 class="urgency-title">{title}</h3>
+          <p class="urgency-subtitle">{subtitle}</p>
+        </div>
+      </div>
+      
+      <div class="timer-wrapper">
+        <div class="timer-block">
+          <span class="timer-value" id="timer-minutes">{String(minutes).padStart(2, '0')}</span>
+          <span class="timer-label">min</span>
+        </div>
+        <span class="timer-separator">:</span>
+        <div class="timer-block">
+          <span class="timer-value" id="timer-seconds">{String(seconds).padStart(2, '0')}</span>
+          <span class="timer-label">seg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ minutes, seconds }}>
+  let totalSeconds = (minutes * 60) + seconds;
+  
+  function updateTimer() {
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    
+    const minsEl = document.getElementById('timer-minutes');
+    const secsEl = document.getElementById('timer-seconds');
+    
+    if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
+    if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
+    
+    if (totalSeconds > 0) {
+      totalSeconds--;
+    } else {
+      totalSeconds = 25 * 60;
+    }
+  }
+  
+  updateTimer();
+  setInterval(updateTimer, 1000);
+</script>
+
+<style>
+  .urgency-banner {
+    padding: 2rem 0;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-top: 1px solid #f59e0b;
+    border-bottom: 1px solid #f59e0b;
+  }
+  
+  .urgency-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .urgency-text {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .urgency-icon {
+    font-size: 2rem;
+    animation: pulse 1s infinite;
+  }
+  
+  .urgency-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .urgency-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #92400e;
+  }
+  
+  .urgency-subtitle {
+    font-size: 0.9375rem;
+    color: #b45309;
+  }
+  
+  .timer-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #92400e;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 12px rgba(146, 64, 14, 0.3);
+  }
+  
+  .timer-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  
+  .timer-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #fef3c7;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .timer-label {
+    font-size: 0.625rem;
+    color: rgba(254, 243, 199, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+  
+  .timer-separator {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fef3c7;
+    margin-bottom: 1rem;
+  }
+  
+  @media (max-width: 640px) {
+    .urgency-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .urgency-text {
+      flex-direction: column;
+    }
+    
+    .urgency-info {
+      align-items: center;
+    }
+  }
+</style>

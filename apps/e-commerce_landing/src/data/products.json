@@ -1,0 +1,149 @@
+{
+  "store": {
+    "name": "TechPro",
+    "tagline": "La tecnología que necesitás, al mejor precio",
+    "logo": "/logo.svg"
+  },
+  "hero": {
+    "title": "Atualizá tu experiencia tecnológica",
+    "subtitle": "Últimos lanzamientos con garantía oficial y envío gratis",
+    "cta": "Ver Ofertas",
+    "ctaLink": "#productos"
+  },
+  "products": [
+    {
+      "id": "notebook-pro-15",
+      "name": "Notebook Pro 15\" M3",
+      "category": "Notebooks",
+      "description": "Chip M3, 16GB RAM, 512GB SSD. Potencia profesional en formato portable.",
+      "price": 1299,
+      "originalPrice": 1499,
+      "discount": 13,
+      "stock": 12,
+      "rating": 4.8,
+      "reviews": 234,
+      "features": ["Chip M3", "16GB RAM", "512GB SSD", "Pantalla Retina"],
+      "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop",
+      "badge": "Más Vendido"
+    },
+    {
+      "id": "auriculares-pro-max",
+      "name": "Auriculares Pro Max",
+      "category": "Audio",
+      "description": "Cancelación activa de ruido, 30h de batería, sonido espacial.",
+      "price": 299,
+      "originalPrice": 399,
+      "discount": 25,
+      "stock": 8,
+      "rating": 4.9,
+      "reviews": 567,
+      "features": ["ANC", "30h batería", "Sonido espacial", "Carga rápida"],
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=400&fit=crop",
+      "badge": "Oferta Limitada"
+    },
+    {
+      "id": "smartphone-ultra-5g",
+      "name": "Smartphone Ultra 5G",
+      "category": "Celulares",
+      "description": "Pantalla AMOLED 120Hz, cámara 108MP, carga completa en 25 min.",
+      "price": 799,
+      "originalPrice": 999,
+      "discount": 20,
+      "stock": 5,
+      "rating": 4.7,
+      "reviews": 412,
+      "features": ["5G", "108MP cámara", "Carga 25min", "AMOLED 120Hz"],
+      "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&h=400&fit=crop",
+      "badge": "Últimas Unidades"
+    },
+    {
+      "id": "smartwatch-fit",
+      "name": "Smartwatch Fit Pro",
+      "category": "Wearables",
+      "description": "Seguimiento de salud 24/7, resistencia al agua 5ATM, 14 días de batería.",
+      "price": 199,
+      "originalPrice": 249,
+      "discount": 20,
+      "stock": 15,
+      "rating": 4.6,
+      "reviews": 189,
+      "features": ["SpO2", "Sueño", "5ATM", "14 días"],
+      "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&h=400&fit=crop",
+      "badge": null
+    },
+    {
+      "id": "tablet-pro-12",
+      "name": "Tablet Pro 12\"",
+      "category": "Tablets",
+      "description": "Pantalla Liquid Retina, compatible con stylus, ideal para creatividad.",
+      "price": 899,
+      "originalPrice": 1099,
+      "discount": 18,
+      "stock": 7,
+      "rating": 4.8,
+      "reviews": 156,
+      "features": ["Liquid Retina", " stylus", "M2 chip", "Face ID"],
+      "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&h=400&fit=crop",
+      "badge": "Nuevo"
+    },
+    {
+      "id": "consola-next-gen",
+      "name": "Consola Next-Gen",
+      "category": "Gaming",
+      "description": "4K 120fps, 1TB SSD, incluye mando adicional.",
+      "price": 499,
+      "originalPrice": 549,
+      "discount": 9,
+      "stock": 3,
+      "rating": 4.9,
+      "reviews": 892,
+      "features": ["4K 120fps", "1TB SSD", "Ray Tracing", "Mando extra"],
+      "image": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600&h=400&fit=crop",
+      "badge": "Stock Bajo"
+    }
+  ],
+  "socialProof": {
+    "title": "Lo que dicen nuestros clientes",
+    "reviews": [
+      {
+        "name": "Martín R.",
+        "location": "Buenos Aires",
+        "rating": 5,
+        "text": "Compré la Notebook Pro y el servicio fue excelente. Llegó en 24hs y el producto es exactamente como lo describen.",
+        "product": "Notebook Pro 15\""
+      },
+      {
+        "name": "Laura M.",
+        "location": "Córdoba",
+        "rating": 5,
+        "text": "Los auriculares son espectaculares. La cancelación de ruido funciona perfecto para trabajar desde casa.",
+        "product": "Auriculares Pro Max"
+      },
+      {
+        "name": "Carlos T.",
+        "location": "Mendoza",
+        "rating": 4,
+        "text": "Excelente relación precio-calidad. El smartphone supera expectativas.",
+        "product": "Smartphone Ultra 5G"
+      }
+    ]
+  },
+  "urgency": {
+    "title": "¡Oferta flash!",
+    "subtitle": "Descuento adicional del 10% en los próximos",
+    "minutes": 25,
+    "seconds": 0,
+    "endDate": "2026-03-31T23:59:59"
+  },
+  "footer": {
+    "contact": {
+      "email": "hola@techpro.com",
+      "phone": "+54 11 1234-5678"
+    },
+    "social": {
+      "instagram": "https://instagram.com/techpro",
+      "twitter": "https://twitter.com/techpro",
+      "facebook": "https://facebook.com/techpro"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "real_estate_map_engine",
+  "description": "Capacidad para integrar mapas interactivos y optimizar landing pages para SEO inmobiliario.",
+  "instructions": [
+    "Generar un boilerplate de HTML/JS que conecte con la API de Google Maps.",
+    "Crear una lista de palabras clave (Keywords) específicas para el nicho inmobiliario local.",
+    "Diseñar un formulario de contacto con validación de datos para evitar spam.",
+    "Implementar JSON-LD (datos estructurados) para que las propiedades aparezcan mejor en Google.",
+    "Sugerir una estrategia de 'Sticky Header' para que el botón de contacto siempre esté visible."
+  ],
+  "examples": [
+    {
+      "task": "Filtrar por mapa",
+      "solution": "Usar la función de 'Bounds' de la API de mapas para cargar solo las propiedades visibles en el área de la pantalla."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import SocialProof from '../components/SocialProof.astro';
+import UrgencyTimer from '../components/UrgencyTimer.astro';
+import Footer from '../components/Footer.astro';
+
+import productsData from '../data/products.json';
+
+const { store, hero, products, socialProof, urgency, footer } = productsData;
+---
+
+<Layout title={`${store.name} - ${store.tagline}`}>
+  <Hero 
+    title={hero.title}
+    subtitle={hero.subtitle}
+    cta={hero.cta}
+    ctaLink={hero.ctaLink}
+  />
+  
+  <UrgencyTimer 
+    title={urgency.title}
+    subtitle={urgency.subtitle}
+    minutes={urgency.minutes}
+    seconds={urgency.seconds}
+  />
+  
+  <section class="section" id="productos">
+    <div class="container">
+      <h2 class="section-title">Productos destacados</h2>
+      <p class="section-subtitle">Las mejores ofertas en tecnología, seleccionadas para vos</p>
+      
+      <div class="products-grid">
+        {products.map((product) => (
+          <ProductCard {...product} />
+        ))}
+      </div>
+    </div>
+  </section>
+  
+  <SocialProof 
+    title={socialProof.title}
+    reviews={socialProof.reviews}
+  />
+  
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">¿Listo para llevar tu tecnología al siguiente nivel?</h2>
+        <p class="cta-subtitle">No dejes pasar estas ofertas. Stock limitado.</p>
+        <a href="#productos" class="btn btn-secondary cta-btn">
+          Ver todas las ofertas
+          <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <Footer contact={footer.contact} social={footer.social} />
+</Layout>
+
+<style>
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .cta-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  }
+  
+  .cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .cta-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--color-white);
+    margin-bottom: 1rem;
+  }
+  
+  .cta-subtitle {
+    font-size: 1.125rem;
+    color: #94a3b8;
+    margin-bottom: 2rem;
+  }
+  
+  .cta-btn {
+    font-size: 1.125rem;
+    padding: 1rem 2rem;
+    gap: 0.5rem;
+  }
+  
+  .cta-btn .btn-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.2s;
+  }
+  
+  .cta-btn:hover .btn-icon {
+    transform: translateX(4px);
+  }
+  
+  @media (max-width: 968px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .cta-title {
+      font-size: 1.75rem;
+    }
+  }
+</style>

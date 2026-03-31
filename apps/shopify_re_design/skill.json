@@ -1,0 +1,17 @@
+{
+  "name": "ecommerce_brand_analyzer",
+  "description": "Capacidad para relevar competidores y definir el enfoque estético de una tienda Shopify.",
+  "instructions": [
+    "Generar un cuadro comparativo de 3 competidores de cosmética (Directo/Indirecto).",
+    "Proponer una paleta de colores y tipografías basada en los valores de la marca.",
+    "Listar 3 plantillas de Shopify (OS 2.0) que se adapten al proyecto y explicar por qué.",
+    "Esbozar una estructura de página de producto optimizada para conversión.",
+    "Crear un plan de trabajo por fases (Investigación, Selección, Diseño, Lanzamiento)."
+  ],
+  "examples": [
+    {
+      "task": "Justificar el uso de un template específico",
+      "solution": "Se elige 'Dawn' o 'Sense' por su manejo nativo de secciones, lo que permite autonomía al cliente para subir banners sin depender de código."
+    }
+  ]
+}

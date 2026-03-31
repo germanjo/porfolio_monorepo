@@ -1,0 +1,17 @@
+{
+  "name": "automotive_data_configurator",
+  "description": "Capacidad para configurar arquitecturas de datos para concesionarios con filtros AJAX.",
+  "instructions": [
+    "Definir la lista de Meta-fields necesarios para el CPT 'Motos' (Precio, Marca, Cilindrada, etc.).",
+    "Configurar la lógica de filtros facetados (Checkbox, Radio, Range Sliders).",
+    "Diseñar el loop de resultados para que sea visualmente atractivo y contenga la info clave (precio/carnet).",
+    "Generar el código para el botón flotante de WhatsApp vinculado dinámicamente al modelo de la moto.",
+    "Proponer la mejor combinación de herramientas (ej. JetEngine + Elementor o Gutenberg + GenerateBlocks)."
+  ],
+  "examples": [
+    {
+      "task": "Configurar filtro por Carnet",
+      "solution": "Crear una Taxonomía 'Tipo de Carnet' con términos A, A2 y B para permitir filtrado múltiple."
+    }
+  ]
+}
