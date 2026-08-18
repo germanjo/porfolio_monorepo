@@ -41,6 +41,8 @@ coverage/
 *.tgz
 
 # Agent system
+.gga
 .gga/
+.atl/
 hooks/
 info/
