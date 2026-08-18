@@ -23,7 +23,7 @@ const {
 const stockStatus = stock <= 5 ? 'critical' : stock <= 15 ? 'low' : 'normal';
 ---
 
-<article class="product-card" data-stock={stockStatus}>
+<article class="product-card" data-stock={stockStatus} data-product-id={id}>
   {badge && (
     <span class="product-badge" class:list={[`badge-${badge.toLowerCase().replace(/\s/g, '-')}`]}>
       {badge}
@@ -87,14 +87,73 @@ const stockStatus = stock <= 5 ? 'critical' : stock <= 15 ? 'low' : 'normal';
       </span>
     </div>
     
-    <button class="btn btn-primary product-btn" data-product-id={id}>
-      Comprar ahora
+    <button class="btn btn-primary product-btn add-to-cart-btn" data-product-id={id} data-product-name={name} data-product-price={price} data-product-image={image}>
+      <span class="btn-text">Agregar al carrito</span>
       <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
         <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
       </svg>
     </button>
   </div>
 </article>
+
+<script>
+  import { cartStore } from '../scripts/cart-store';
+
+  // Quick View: Open ProductPreview on card click (except add-to-cart button)
+  document.addEventListener('DOMContentLoaded', () => {
+    // Add click handlers to all product cards
+    document.querySelectorAll('.product-card[data-product-id]').forEach(card => {
+      card.addEventListener('click', function(e) {
+        // Exclude clicks on the add-to-cart button
+        if ((e.target as HTMLElement).closest('.add-to-cart-btn')) {
+          return;
+        }
+        
+        const productId = (this as HTMLElement).dataset.productId;
+        if (!productId) return;
+        
+        // Dispatch custom event to open ProductPreview
+        const event = new CustomEvent('product-preview-open', {
+          detail: { productId }
+        });
+        document.dispatchEvent(event);
+      });
+    });
+
+    // Add to cart button handler
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const button = e.currentTarget as HTMLButtonElement;
+        const productId = button.dataset.productId;
+        const productName = button.dataset.productName;
+        const productPrice = parseFloat(button.dataset.productPrice || '0');
+        const productImage = button.dataset.productImage;
+
+        if (!productId || !productName) return;
+
+        // Add to cart
+        cartStore.addItem({
+          id: productId,
+          name: productName,
+          price: productPrice,
+          image: productImage || ''
+        });
+
+        // Visual feedback
+        const btnText = button.querySelector('.btn-text');
+        if (btnText) {
+          btnText.textContent = '✓ Agregado';
+          button.classList.add('added');
+          
+          setTimeout(() => {
+            btnText.textContent = 'Agregar al carrito';
+            button.classList.remove('added');
+          }, 1500);
+        }
+      });
+    });
+  });
+</script>
 
 <style>
   .product-card {
@@ -106,6 +165,7 @@ const stockStatus = stock <= 5 ? 'critical' : stock <= 15 ? 'low' : 'normal';
     transition: all 0.3s ease;
     display: flex;
     flex-direction: column;
+    cursor: pointer;
   }
   
   .product-card:hover {
@@ -241,11 +301,12 @@ const stockStatus = stock <= 5 ? 'critical' : stock <= 15 ? 'low' : 'normal';
   }
   
   .star {
-    width: 1rem;
-    height: 1rem;
+    width: 1rem !important;
+    height: 1rem !important;
     color: #e2e8f0;
+    flex-shrink: 0;
   }
-  
+
   .star.filled {
     color: #fbbf24;
   }
@@ -305,6 +366,14 @@ const stockStatus = stock <= 5 ? 'critical' : stock <= 15 ? 'low' : 'normal';
   .btn-icon {
     width: 1.125rem;
     height: 1.125rem;
+  }
+
+  .add-to-cart-btn.added {
+    background-color: var(--color-success);
+  }
+
+  .add-to-cart-btn.added:hover {
+    background-color: #16a34a;
   }
   
   @media (max-width: 640px) {

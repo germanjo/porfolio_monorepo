@@ -5,6 +5,9 @@ interface Props {
 }
 
 const { title, description = "La mejor tecnología con los mejores precios" } = Astro.props;
+import CartIcon from '../components/CartIcon.astro';
+import CartPanel from '../components/CartPanel.astro';
+import ProductPreview from '../components/ProductPreview.astro';
 ---
 
 <!DOCTYPE html>
@@ -30,8 +33,18 @@ const { title, description = "La mejor tecnología con los mejores precios" } = 
   </head>
   <body>
     <slot />
+    <CartIcon />
+    <CartPanel />
+    <ProductPreview />
   </body>
 </html>
+
+<!-- Initialize cart store globally -->
+<script>
+  import { cartStore } from '../scripts/cart-store';
+  // Store is now available globally via window.cartStore
+  // Cart components will initialize themselves on load
+</script>
 
 <style is:global>
   :root {

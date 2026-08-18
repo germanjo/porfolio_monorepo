@@ -1,0 +1,592 @@
+---
+// ProductPreview.astro - Slide-in panel showing product details
+---
+
+<div class="product-preview-overlay" id="product-preview-overlay"></div>
+
+<aside class="product-preview-panel" id="product-preview-panel">
+  <header class="preview-header">
+    <h3 class="preview-title">Detalles del producto</h3>
+    <button class="preview-close" id="product-preview-close" aria-label="Cerrar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </header>
+
+  <div class="preview-content" id="preview-content">
+    <!-- Content will be rendered by JavaScript -->
+  </div>
+</aside>
+
+<script>
+  import { getProductById } from '../data/products';
+  import { cartStore } from '../scripts/cart-store';
+
+  // DOM Elements
+  const previewPanel = document.getElementById('product-preview-panel');
+  const previewOverlay = document.getElementById('product-preview-overlay');
+  const previewClose = document.getElementById('product-preview-close');
+  const previewContent = document.getElementById('preview-content');
+
+  // Render stars
+  const renderStars = (rating: number): string => {
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 >= 0.5;
+    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+    
+    let starsHTML = '';
+    
+    for (let i = 0; i < fullStars; i++) {
+      starsHTML += `<svg class="star filled" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+    }
+    
+    if (hasHalfStar) {
+      starsHTML += `<svg class="star half" viewBox="0 0 24 24"><defs><linearGradient id="half"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><path fill="url(#half)" stroke="currentColor" stroke-width="1" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+    }
+    
+    for (let i = 0; i < emptyStars; i++) {
+      starsHTML += `<svg class="star empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+    }
+    
+    return starsHTML;
+  };
+
+  // Render product details
+  const renderProductPreview = (productId: string) => {
+    const product = getProductById(productId);
+    
+    if (!product) {
+      previewContent!.innerHTML = `
+        <div class="preview-error">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <p>Producto no encontrado</p>
+        </div>
+      `;
+      return;
+    }
+
+    // Price section
+    const hasDiscount = product.originalPrice && product.originalPrice > product.price;
+    const priceSection = hasDiscount ? `
+      <div class="preview-pricing">
+        <span class="preview-price">$${product.price.toLocaleString('es-AR')}</span>
+        <span class="preview-original-price">$${product.originalPrice!.toLocaleString('es-AR')}</span>
+        <span class="preview-discount">-${product.discount}%</span>
+      </div>
+    ` : `
+      <div class="preview-pricing">
+        <span class="preview-price no-discount">$${product.price.toLocaleString('es-AR')}</span>
+      </div>
+    `;
+
+    // Stock indicator
+    const stockClass = product.stock <= 5 ? 'stock-low' : 'stock-normal';
+    const stockText = product.stock <= 5 
+      ? `Últimas unidades (${product.stock})` 
+      : `En stock (${product.stock})`;
+
+    // Features
+    const featuresHTML = product.features && product.features.length > 0 
+      ? `<div class="preview-features">
+          ${product.features.map(f => `<span class="feature-tag">${f}</span>`).join('')}
+        </div>`
+      : '';
+
+    // Badge
+    const badgeHTML = product.badge
+      ? `<span class="preview-badge">${product.badge}</span>`
+      : '';
+
+    previewContent!.innerHTML = `
+      <div class="preview-product">
+        ${badgeHTML}
+        <div class="preview-image">
+          <img src="${product.image}" alt="${product.name}" loading="lazy" />
+        </div>
+        
+        <div class="preview-info">
+          <span class="preview-category">${product.category}</span>
+          <h2 class="preview-name">${product.name}</h2>
+          
+          ${priceSection}
+
+          <div class="preview-rating">
+            <div class="stars">${renderStars(product.rating)}</div>
+            <span class="rating-value">${product.rating}</span>
+            <span class="reviews-count">(${product.reviews} reseñas)</span>
+          </div>
+
+          <div class="preview-stock ${stockClass}">
+            <span class="stock-dot"></span>
+            <span>${stockText}</span>
+          </div>
+
+          ${featuresHTML}
+
+          <div class="preview-description">
+            <h4>Descripción</h4>
+            <p>${product.description || 'Descripción no disponible'}</p>
+          </div>
+
+          <button class="btn btn-primary preview-add-btn" data-product-id="${product.id}" data-product-name="${product.name}" data-product-price="${product.price}" data-product-image="${product.image}">
+            <span class="btn-text">
+              <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+              </svg>
+              Agregar al carrito
+            </span>
+          </button>
+        </div>
+      </div>
+    `;
+  };
+
+  // Open preview
+  const openPreview = (productId: string) => {
+    renderProductPreview(productId);
+    previewPanel!.classList.add('open');
+    previewOverlay!.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  // Close preview
+  const closePreview = () => {
+    previewPanel!.classList.remove('open');
+    previewOverlay!.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  // Event listeners
+  previewClose?.addEventListener('click', closePreview);
+  previewOverlay?.addEventListener('click', closePreview);
+
+  // Listen for product-preview-open event from cart items
+  document.addEventListener('product-preview-open', (e: Event) => {
+    const customEvent = e as CustomEvent<{ productId: string }>;
+    openPreview(customEvent.detail.productId);
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && previewPanel?.classList.contains('open')) {
+      closePreview();
+    }
+  });
+
+  // Add to cart button in preview
+  document.addEventListener('click', function(e) {
+    const target = e.target as HTMLElement;
+    const button = target.closest('.preview-add-btn') as HTMLElement;
+    
+    if (!button) return;
+    
+    const productId = button.dataset.productId;
+    const productName = button.dataset.productName;
+    const productPrice = parseFloat(button.dataset.productPrice || '0');
+    const productImage = button.dataset.productImage;
+
+    if (!productId || !productName) return;
+
+    // Add to cart
+    cartStore.addItem({
+      id: productId,
+      name: productName,
+      price: productPrice,
+      image: productImage || ''
+    });
+
+    // Visual feedback
+    const btnText = button.querySelector('.btn-text');
+    if (btnText) {
+      btnText.innerHTML = '✓ Agregado';
+      button.classList.add('added');
+      
+      setTimeout(() => {
+        btnText.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+          </svg>
+          Agregar al carrito
+        `;
+        button.classList.remove('added');
+      }, 1500);
+    }
+  });
+</script>
+
+<style>
+  .product-preview-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    z-index: 250;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .product-preview-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .product-preview-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    background: var(--color-white, #fff);
+    z-index: 251;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-lg, 0.75rem);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  }
+
+  .product-preview-panel.open {
+    visibility: visible;
+    animation: modalFadeIn 0.3s ease-out forwards;
+  }
+
+  @keyframes modalFadeIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  .preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    flex-shrink: 0;
+  }
+
+  .preview-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-white, #fff);
+    margin: 0;
+  }
+
+  .preview-close {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    color: var(--color-white, #fff);
+    transition: all 0.15s ease;
+    border-radius: var(--radius-sm, 0.375rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .preview-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+  }
+
+  .preview-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+  }
+
+  /* Error state */
+  .preview-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--color-gray, #64748b);
+    gap: 1rem;
+  }
+
+  .preview-error svg {
+    color: #cbd5e1;
+  }
+
+  /* Product preview styles */
+  .preview-product {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .preview-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    color: white;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-md, 0.5rem);
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  .preview-image {
+    width: 100%;
+    aspect-ratio: 3/2;
+    border-radius: var(--radius-lg, 0.75rem) var(--radius-lg, 0.75rem) 0 0;
+    overflow: hidden;
+    background: #f1f5f9;
+    position: relative;
+  }
+
+  .preview-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.4s ease;
+  }
+
+  .product-preview-panel.open .preview-image img {
+    animation: imageZoomIn 0.4s ease forwards;
+  }
+
+  @keyframes imageZoomIn {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.05);
+    }
+  }
+
+  .preview-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .preview-category {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--color-primary, #2563eb);
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-sm, 0.375rem);
+    font-size: 0.75rem;
+    font-weight: 600;
+    width: fit-content;
+  }
+
+  .preview-name {
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: var(--color-dark, #1e293b);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .preview-pricing {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .preview-price {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--color-primary, #2563eb);
+  }
+
+  .preview-price.no-discount {
+    color: var(--color-dark, #1e293b);
+  }
+
+  .preview-original-price {
+    font-size: 1rem;
+    color: var(--color-gray, #64748b);
+    text-decoration: line-through;
+  }
+
+  .preview-discount {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm, 0.375rem);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .preview-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .stars {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .star {
+    width: 1rem !important;
+    height: 1rem !important;
+    color: #e2e8f0;
+    flex-shrink: 0;
+  }
+
+  .star.filled {
+    color: #fbbf24;
+  }
+
+  .star.empty {
+    color: #d1d5db;
+  }
+
+  .star.half {
+    color: #fbbf24;
+  }
+
+  .rating-value {
+    font-weight: 700;
+    color: var(--color-dark, #1e293b);
+  }
+
+  .reviews-count {
+    color: var(--color-gray, #64748b);
+    font-size: 0.875rem;
+  }
+
+  .preview-stock {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .stock-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+  }
+
+  .stock-normal {
+    color: #16a34a;
+  }
+
+  .stock-normal .stock-dot {
+    background: #22c55e;
+  }
+
+  .stock-low {
+    color: #ea580c;
+  }
+
+  .stock-low .stock-dot {
+    background: #f97316;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .preview-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .feature-tag {
+    background: #f1f5f9;
+    color: var(--color-dark, #1e293b);
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-md, 0.5rem);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+  }
+
+  .preview-description {
+    margin-top: 0.5rem;
+  }
+
+  .preview-description h4 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-dark, #1e293b);
+    margin-bottom: 0.5rem;
+  }
+
+  .preview-description p {
+    font-size: 0.9375rem;
+    color: var(--color-gray, #64748b);
+    line-height: 1.6;
+  }
+
+  .preview-add-btn {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    background: var(--color-primary, #2563eb);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md, 0.5rem);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .preview-add-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+  }
+
+  .preview-add-btn .btn-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .preview-add-btn.added {
+    background: #22c55e;
+  }
+
+  .preview-add-btn.added:hover {
+    background: #16a34a;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .product-preview-panel {
+      width: 100%;
+    }
+  }
+</style>

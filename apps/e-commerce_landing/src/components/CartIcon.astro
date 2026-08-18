@@ -1,0 +1,106 @@
+---
+// CartIcon.astro - Cart icon with badge counter
+---
+
+<button class="cart-icon-btn" id="cart-icon" aria-label="Abrir carrito">
+  <svg xmlns="http://www.w3.org/2000/svg" class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="9" cy="21" r="1"></circle>
+    <circle cx="20" cy="21" r="1"></circle>
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+  </svg>
+  <span class="cart-badge" id="cart-badge">0</span>
+</button>
+
+<script>
+  import { cartStore } from '../scripts/cart-store';
+
+  // Update badge on load
+  const updateBadge = () => {
+    const badge = document.getElementById('cart-badge');
+    if (badge) {
+      const count = cartStore.getCount();
+      badge.textContent = count.toString();
+      badge.style.display = count > 0 ? 'flex' : 'none';
+    }
+  };
+
+  // Subscribe to cart updates
+  updateBadge();
+  cartStore.subscribe(updateBadge);
+</script>
+
+<style>
+  .cart-icon-btn {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border: none;
+    border-radius: var(--radius-lg, 0.75rem);
+    padding: 0.75rem;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cart-icon-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 20px -3px rgba(37, 99, 235, 0.45);
+  }
+
+  .cart-icon-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .cart-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-white, #fff);
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -0.375rem;
+    right: -0.375rem;
+    background: #dc2626;
+    color: white;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.375rem;
+    animation: scaleIn 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--color-white, #fff);
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cart-icon-btn {
+      top: 1rem;
+      right: 1rem;
+      padding: 0.625rem;
+    }
+
+    .cart-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+</style>
