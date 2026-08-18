@@ -4,7 +4,6 @@
   "description": "Monorepo de portfolio con pnpm + Turborepo",
   "lavamoat": {
     "allowScripts": {
-      // Por defecto deny all - solo permitir scripts de paquetes verificados explícitamente
       "*": false
     }
   },
