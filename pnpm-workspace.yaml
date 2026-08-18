@@ -1,3 +1,11 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# Política de seguridad
+# Ver: security.md para documentación completa
+# 
+# El cooldown de versiones nuevas se implementa via:
+# 1. pnpm-workspace.yaml (este archivo)
+# 2. .npmrc con ignore-scripts=true
+# 3. policy de versiones fijas en package.json

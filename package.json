@@ -2,6 +2,12 @@
   "name": "workana-portfolio",
   "private": true,
   "description": "Monorepo de portfolio con pnpm + Turborepo",
+  "lavamoat": {
+    "allowScripts": {
+      // Por defecto deny all - solo permitir scripts de paquetes verificados explícitamente
+      "*": false
+    }
+  },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
@@ -11,6 +17,7 @@
     "clean:all": "turbo run clean && rm -rf node_modules apps/*/node_modules packages/*/node_modules"
   },
   "devDependencies": {
+    "@lavamoat/allow-scripts": "^4.0.0",
     "turbo": "^2.3.0"
   },
   "packageManager": "pnpm@10.33.0",
@@ -19,6 +26,9 @@
     "pnpm": ">=10"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "sharp"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
   }
 }
